@@ -1,0 +1,6 @@
+[Unit]
+Description=NostalgiaBox USB drive replug handler (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nostalgiabox-usb-replug.sh %i

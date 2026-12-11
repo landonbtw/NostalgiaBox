@@ -1,0 +1,3 @@
+# NostalgiaBox cartoons drive: clean up on unplug, remount + restart the TV on replug.
+# __UUID__ is filled in by install-usb-replug.sh.
+ACTION=="add|remove", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_FS_UUID}=="__UUID__", RUN+="/bin/systemctl --no-block start nostalgiabox-usb-replug@$env{ACTION}.service"

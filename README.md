@@ -300,6 +300,16 @@ episodes, so **every file still airs** and existing shows keep their channels.
 A channel with more than one show plays **at most three episodes** of one
 series, then something else, then comes back.
 
+A drive pulled out while a cartoon is playing can come back under a new name
+(`sda1` → `sdb1`) while Linux keeps the old, dead mount, so every channel stays
+empty. Run this once (drive plugged in, listed in `/etc/fstab` by UUID) and an
+unplug/replug remounts it and restarts the box by itself:
+
+```bash
+./scripts/install-usb-replug.sh            # mount point from mixed.path
+journalctl -t nostalgiabox-usb-replug      # what happened on the last replug
+```
+
 New, changed or deleted files are picked up while it runs: the drive is checked
 every 5 seconds, and a file airs once it has not changed for 30 seconds (so a
 half-copied episode never plays). The picture you are watching keeps going if
